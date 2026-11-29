@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="th">
+<html data-theme="apple" lang="th">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#000000">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="ทดลองจัดคิวร้านทำผม 3 สาขา ดูเวลาว่างของช่างและผู้ช่วย รับจอง เลื่อนนัด และติดตามรอบด้วยข้อมูลตัวอย่าง">
-  <meta property="og:title" content="SALON — ทดลองระบบจองคิวร้านทำผม">
-  <meta property="og:description" content="ลองรับจองคิว จัดคนตามช่วงบริการ และดูตารางนัดของร้านทำผม 3 สาขาด้วยข้อมูลตัวอย่าง">
+  <meta name="description" content="ตารางนัดหมายร้านทำผมทั้ง 3 สาขา ตรวจเวลาว่างของช่างและผู้ช่วย รับจอง และเลื่อนนัด">
+  <meta property="og:title" content="Salon Studio — ตารางนัดหมาย">
+  <meta property="og:description" content="รับจองคิว ตรวจเวลาว่างของช่างและผู้ช่วย และดูตารางนัดหมายทั้ง 3 สาขา">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
-  <meta property="og:image" content="https://mechcoderobotech.github.io/salon-studio-demo/salon-studio.webp">
-  <meta property="og:url" content="https://mechcoderobotech.github.io/salon-studio-demo/">
+  <meta property="og:image" content="https://mechcoderobotech.github.io/salon-studio/salon-studio.webp">
+  <meta property="og:url" content="https://mechcoderobotech.github.io/salon-studio/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11'/%3E%3Ctext x='11' y='36' fill='white' font-family='Arial,sans-serif' font-size='34' font-weight='bold'%3Es.%3C/text%3E%3C/svg%3E">
   <link rel="preload" as="image" href="./salon-studio.webp">
-  <title>SALON — ทดลองระบบจองคิวร้านทำผม</title>
+  <title>Salon Studio — ตารางนัดหมาย</title>
   <style>/*
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
 
@@ -468,7 +468,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
         <span class="sub-brand">Salon Studio</span>
         <div class="top-right">
           <label class="branch-control"><span data-icon="pin"></span><select id="branch" aria-label="สาขาที่แสดง"></select><span data-icon="chevronDown"></span></label>
-          <button class="actor" id="role-btn" aria-label="เปลี่ยนบทบาทสาธิต"><span id="role-mark">A</span><span id="role-name">ผู้ดูแล</span><span data-icon="chevronDown"></span></button>
+          <button class="actor" id="role-btn" aria-label="เปลี่ยนบทบาท"><span id="role-mark">A</span><span id="role-name">ผู้ดูแล</span><span data-icon="chevronDown"></span></button>
         </div>
       </div>
     </div>
@@ -477,11 +477,10 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     <img class="hero-image" src="./salon-studio.webp" alt="" fetchpriority="high">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="hero-label">SALON STUDIO DEMO</p>
         <h1 id="hero-title">ทุกนัดหมาย<br>ในที่เดียว</h1>
         <p class="hero-lead">จัดคิวร้านทำผม 3 สาขา ตั้งแต่เลือกช่าง<br class="hero-break">จนถึงจัดเวลาผู้ช่วยในแต่ละบริการ</p>
         <div class="hero-actions">
-          <button class="cta" id="hero-book">ลองรับจองคิว</button>
+          <button class="cta" id="hero-book">รับจองคิว</button>
           <a class="hero-link" href="#main">ดูตารางนัดหมาย <span aria-hidden="true">›</span></a>
         </div>
       </div>
@@ -493,11 +492,11 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
       <div id="content"></div>
     </div>
   </main>
-  <footer><div class="wrap footer-inner"><span>MECH CODE ROBOTECH</span><span>ข้อมูลสมมติสำหรับทดลองใช้งานในเบราว์เซอร์นี้</span></div></footer>
+  <footer><div class="wrap footer-inner"><span>MECH CODE ROBOTECH</span></div></footer>
   <dialog id="salon-form-dialog"></dialog>
   <dialog id="workspace-dialog" class="workspace-dialog"></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript>กรุณาเปิด JavaScript ในเบราว์เซอร์เพื่อทดลองจองคิว</noscript>
+  <noscript>กรุณาเปิด JavaScript เพื่อใช้งานตารางนัดหมาย</noscript>
   <script>(function (root) {
   'use strict';
 
@@ -764,7 +763,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     return { ok: true, booking, reason: '', reasons: [], conflicts: [], canForce: false };
   }
 
-  function createState() {
+  function createState(openingDate = DEFAULT_DATE) {
     const state = { version: 1, nextBooking: 1, bookings: [], attempts: [], events: [], requests: {} };
     const fixtures = [
       ['central', '09:00', 'คุณใบชา', 'color', 's-mina', 'i-fah'],
@@ -772,7 +771,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
       ['central', '11:30', 'คุณปลาย', 'perm', 's-prim', 'i-fah'],
       ['central', '13:00', 'คุณปอ', 'wash', 's-tawan', ''],
       ['central', '14:00', 'คุณน้ำขิง', 'cut', 's-mina', ''],
-      ['central', '14:30', 'คุณลิน', 'wash', 's-mina', '', 'ผู้ดูแลยืนยันคิวแทรกสำหรับสาธิต'],
+      ['central', '14:30', 'คุณลิน', 'wash', 's-mina', '', 'ผู้ดูแลอนุมัติคิวแทรก'],
       ['central', '16:00', 'คุณข้าว', 'color', 's-natee', 'i-pun'],
       ['garden', '10:30', 'คุณอุ่น', 'wash', 's-wan', ''],
       ['garden', '14:00', 'คุณฝน', 'cut', 's-dao', ''],
@@ -780,10 +779,10 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
       ['river', '15:00', 'คุณแก้ม', 'wash', 's-tawan', '']
     ];
     fixtures.forEach(([branchId, start, customer, service, stylistId, internId, reason], index) => {
-      const result = book(state, { branchId, date: DEFAULT_DATE, start, customer, serviceIds: [service], stylistId, internId,
+      const result = book(state, { branchId, date: openingDate, start, customer, serviceIds: [service], stylistId, internId,
         force: !!reason, reason, channel: ['หน้าร้าน', 'โทรศัพท์', 'แชต'][index % 3] }, reason ? 'admin' : 'reception');
-      if (!result.ok) throw new Error('ข้อมูลตัวอย่างไม่สอดคล้องกัน: ' + result.reason);
-      const timestamp = DEFAULT_DATE + 'T' + formatTime(60 + index) + ':00Z';
+      if (!result.ok) throw new Error('ไม่สามารถเปิดตารางนัดหมายได้: ' + result.reason);
+      const timestamp = openingDate + 'T' + formatTime(60 + index) + ':00Z';
       state.attempts[state.attempts.length - 1].at = timestamp;
       state.events[state.events.length - 1].at = timestamp;
     });
@@ -797,7 +796,9 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   <script>(function () {
   'use strict';
   const engine = window.SalonDemo;
-  const key = 'mechcode.salon.studio-web-demo.v1';
+  const openingDay = new Intl.DateTimeFormat('sv-SE', { timeZone:'Asia/Bangkok', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+  const theme = document.documentElement.dataset.theme || 'apple';
+  const key = theme === 'apple' ? 'mechcode.salon.studio-web-demo.v1' : 'mechcode.salon.studio.' + theme + '.v1';
   const byId = id => document.getElementById(id);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const paths = {
@@ -813,7 +814,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   };
   const ico = name => '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||'')+'</svg>';
   document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ico(el.dataset.icon));
-  const views = {schedule:['ตารางนัดหมาย','calendar'],list:['รายการจอง','list'],rotation:['รอบช่างและผู้ช่วย','people'],guide:['คู่มือเดโม','book']};
+  const views = {schedule:['ตารางนัดหมาย','calendar'],list:['รายการจอง','list'],rotation:['รอบช่างและผู้ช่วย','people'],guide:['คู่มือหน้าร้าน','book']};
   const roles = {admin:['A','ผู้ดูแล','รับจอง แก้นัด และบังคับลงคิวพร้อมเหตุผล'],reception:['R','พนักงานรับจอง','รับจอง เลื่อนนัด หรือยกเลิกนัด'],viewer:['V','ผู้ดูข้อมูล','ดูตารางและรายละเอียดนัด']};
   const services = Object.fromEntries(engine.services.map(s=>[s.id,s]));
   const staff = Object.fromEntries(engine.staff.map(p=>[p.id,p]));
@@ -824,14 +825,20 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     try {
       const raw=localStorage.getItem(key);
       if (raw) {
-        const saved=JSON.parse(raw);
+        const saved=JSON.parse(raw, (field, value) => {
+          if (field === 'customer' && ['คุณสาธิต', 'ลูกค้าทดลองคิวว่าง', 'ลูกค้าทดลองคิวชน'].includes(value)) return 'ลูกค้าหน้าร้าน';
+          if (typeof value === 'string' && (field === 'reason' || field === 'detail' || /^\d+$/.test(field))) {
+            return value.replace('ผู้ดูแลยืนยันคิวแทรกสำหรับสาธิต', 'ผู้ดูแลอนุมัติคิวแทรก');
+          }
+          return value;
+        });
         if (saved?.version===1 && Array.isArray(saved.bookings) && Array.isArray(saved.events) && Array.isArray(saved.attempts) && saved.requests && Number.isInteger(saved.nextBooking)) return saved;
       }
     } catch { storageProblem=true; }
-    return engine.createState();
+    return engine.createState(openingDay);
   }
   state=loadState();
-  let branch='central', day=engine.DEFAULT_DATE, role='admin', view='schedule', period='am', ledgerFilter='all', rotationService='color';
+  let branch='central', day=openingDay, role='admin', view='schedule', period='am', ledgerFilter='all', rotationService='color';
   let toastTimer;
   const persist=()=>{try {localStorage.setItem(key,JSON.stringify(state));} catch {storageProblem=true;}};
   function toast(text) {const box=byId('toast');box.textContent=text;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),3200);}
@@ -892,20 +899,23 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     const selector='<label>บริการ <select id="rotation-service">'+engine.services.map(s=>'<option value="'+s.id+'"'+(s.id===rotationService?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>';
     const panels=['stylist','intern'].map(kind=>{
       const people=engine.rotation(state,branch,rotationService,kind);
-      return '<section class="panel"><div class="panel-head"><h2>'+(kind==='stylist'?'ลำดับช่าง':'ลำดับผู้ช่วย')+'</h2><span class="tiny">'+people.length+' คน</span></div>'+(people.length?'<ol class="rot-list">'+people.map((p,i)=>'<li><span class="pos">'+(i+1)+'</span>'+avatar(p,i)+'<strong>'+esc(p.name)+'</strong>'+(i===0?'<span class="next">พิจารณาคนแรก</span>':'')+'</li>').join('')+'</ol>':'<div class="empty">บริการตัวอย่างนี้ไม่ใช้ผู้ช่วย</div>')+'</section>';
+      return '<section class="panel"><div class="panel-head"><h2>'+(kind==='stylist'?'ลำดับช่าง':'ลำดับผู้ช่วย')+'</h2><span class="tiny">'+people.length+' คน</span></div>'+(people.length?'<ol class="rot-list">'+people.map((p,i)=>'<li><span class="pos">'+(i+1)+'</span>'+avatar(p,i)+'<strong>'+esc(p.name)+'</strong>'+(i===0?'<span class="next">พิจารณาคนแรก</span>':'')+'</li>').join('')+'</ol>':'<div class="empty">บริการนี้ไม่ใช้ผู้ช่วย</div>')+'</section>';
     }).join('');
-    return '<section class="panel"><div class="fieldrow">'+selector+'</div><div class="panel-head"><span>ลำดับตัวอย่างอิงการได้รับงานของหมวดนี้ในสาขา ระบบจะตรวจทักษะและเวลาว่างอีกครั้งเมื่อรับจอง</span></div></section><div class="rot-grid">'+panels+'</div><p class="annotation">เดโมพิจารณาผู้ที่เว้นช่วงจากการได้รับงานในหมวดนี้นานกว่าก่อน ผลการเก็บและคืนรอบจริงรอร้านยืนยัน</p>';
+    return '<section class="panel"><div class="fieldrow">'+selector+'</div></section><div class="rot-grid">'+panels+'</div><p class="annotation">ผู้ที่เว้นช่วงจากงานในหมวดนี้นานที่สุดจะได้รอบก่อน เมื่อรับจอง ระบบจะตรวจทักษะและเวลาว่างอีกครั้ง</p>';
   }
   function guideView() {
-    return '<div class="guide-grid"><section class="guidecard"><h2>ลองรับจอง 2 เวลา</h2><p>สาขากลางมีนัดทำสีของคุณใบชา เวลา 09:00–11:00 น. ช่างมีนาลงสีและกลับมาตรวจสี ส่วนฟ้าดูแลช่วงพักสี</p><ul><li>09:30–10:30 น. ช่างมีนาว่างพอดีสำหรับตัดผม</li><li>09:00–10:00 น. ช่างมีนาติดงานลงสี</li></ul><button class="ghost" data-scenario="normal">ลองคิวว่าง</button> <button class="ghost" data-scenario="conflict">ลองคิวชน</button></section><section class="guidecard"><h2>ลองเปลี่ยนบทบาท</h2><p>พนักงานรับจองตรวจคนว่างและเลื่อนนัดได้ ผู้ดูแลทดลองบังคับลงคิวที่เวลาชนโดยระบุเหตุผล ส่วนผู้ดูข้อมูลเปิดดูตารางและรายละเอียดได้</p><button class="ghost" data-roles>เลือกบทบาท</button></section><section class="guidecard"><h2>กติกาที่ใช้สาธิต</h2><p>เปิดรับงาน 09:00–18:00 น. บริการหลายรายการต่อเนื่องกัน จัดคนตามทักษะ เวลาว่างและรอบตัวอย่าง แยกช่วงลงมือของช่างกับผู้ช่วย เมื่อลองยกเลิก นัดนั้นจะออกจากการคำนวณรอบ</p><p>ร้านยังต้องยืนยันระยะจริง คู่บริการซ้อน การเก็บและคืนรอบ และสิทธิ์บังคับลงก่อนเปิดใช้งานจริง</p></section><section class="guidecard"><h2>ข้อมูลสำหรับนำเสนอ</h2><p>ชื่อคน สาขา และนัดทั้งหมดเป็นข้อมูลสมมติ เดโมเก็บการทดลองในเบราว์เซอร์นี้เมื่อเครื่องอนุญาต กรุณาใช้ชื่อสมมติระหว่างนำเสนอ</p><button class="ghost" data-reset>เริ่มเดโมใหม่</button></section></div>';
+    const booking = engine.canWrite(role) ? '<button class="ghost" data-book-service="cut">รับจองคิว</button>' : '';
+    const restore = role === 'admin' ? '<section class="guidecard"><h2>ตารางบนอุปกรณ์นี้</h2><button class="ghost" data-reset>คืนค่าตารางตั้งต้น</button></section>' : '';
+    return '<div class="guide-grid"><section class="guidecard"><h2>รับนัดหมาย</h2><p>เลือกบริการ ช่าง และเวลา จากนั้นกดตรวจสอบคิวก่อนยืนยันนัด</p>'+booking+'</section><section class="guidecard"><h2>สิทธิ์ของทีมงาน</h2><p>พนักงานรับจองแก้ไขและเลื่อนนัดได้ หากต้องลงคิวซ้อน ผู้ดูแลต้องยืนยันพร้อมระบุเหตุผล</p><button class="ghost" data-roles>เลือกบทบาท</button></section><section class="guidecard"><h2>เวลารับบริการ</h2><p>09:00–18:00 น. บริการที่เลือกหลายรายการจะเรียงตามลำดับที่รับบริการ</p><button class="ghost" data-go="schedule">ดูตารางนัดหมาย</button></section>'+restore+'</div>';
   }
   function refresh() {
     const branchName=engine.branches.find(b=>b.id===branch).name;
     byId('navigation').innerHTML=Object.entries(views).map(([id,[name,icon]])=>'<button class="nav-item '+(id===view?'active':'')+'" data-go="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+ico(icon)+name+'</button>').join('');
-    byId('hero').hidden=view!=='schedule';byId('hero-book').hidden=!engine.canWrite(role);byId('page-title').setAttribute('aria-level',view==='schedule'?'2':'1');byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตัวอย่างแยกตามหมวดบริการ':view==='guide'?'วิธีทดลองระบบด้วยข้อมูลสมมติ':dateText(day);
-    byId('role-mark').textContent=roles[role][0];byId('role-name').textContent=roles[role][1];byId('role-btn').title='บทบาทปัจจุบัน '+roles[role][1]+' · เปลี่ยนบทบาทสาธิต';byId('branch').value=branch;
+    byId('hero').hidden=view!=='schedule';byId('hero-book').hidden=!engine.canWrite(role);byId('page-title').setAttribute('aria-level',view==='schedule'?'2':'1');byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
+    byId('role-mark').textContent=roles[role][0];byId('role-name').textContent=roles[role][1];byId('role-btn').title='บทบาทปัจจุบัน '+roles[role][1]+' · เปลี่ยนบทบาท';byId('branch').value=branch;
     byId('book-new').hidden=!engine.canWrite(role)||view==='guide';
-    byId('content').innerHTML=(storageProblem?'<p class="offline-note">เบราว์เซอร์นี้เก็บข้อมูลหลังปิดหน้าไม่ได้ การทดลองยังทำต่อได้ในหน้านี้</p>':'')+({schedule:dayView,list:ledgerView,rotation:rotationView,guide:guideView}[view])();
+    byId('content').innerHTML=(storageProblem?'<p class="offline-note">เบราว์เซอร์นี้เก็บรายการได้จนกว่าจะปิดหน้า</p>':'')+({schedule:dayView,list:ledgerView,rotation:rotationView,guide:guideView}[view])();
+    document.querySelectorAll('button[data-book-service]').forEach(button => { button.disabled = !engine.canWrite(role); });
   }
   const menuToggle = byId('menu-toggle');
   const navigation = byId('navigation');
@@ -949,7 +959,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     const d=byId('workspace-dialog');d.innerHTML='<div class="dlg-heading"><h2 id="workspace-dialog-title">'+esc(title)+'</h2><button class="iconbtn" data-close aria-label="ปิด">'+ico('close')+'</button></div>'+body;
     d.setAttribute('aria-labelledby','workspace-dialog-title');if(!d.open)d.showModal();
   }
-  function chooseRole() {dialog('เลือกบทบาทสาธิต',Object.entries(roles).map(([id,[mark,name,desc]])=>'<button class="role-option '+(role===id?'active':'')+'" data-role="'+id+'"><b>'+mark+'</b><span><strong>'+name+'</strong><br><small>'+desc+'</small></span></button>').join(''));}
+  function chooseRole() {dialog('เลือกบทบาท',Object.entries(roles).map(([id,[mark,name,desc]])=>'<button class="role-option '+(role===id?'active':'')+'" data-role="'+id+'"><b>'+mark+'</b><span><strong>'+name+'</strong><br><small>'+desc+'</small></span></button>').join(''));}
   byId('branch').innerHTML=engine.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+'</option>').join('');
   byId('role-btn').onclick=chooseRole;
   function startBooking() { if(engine.canWrite(role))window.SalonForms.create(); }
@@ -964,9 +974,9 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     else if('roles' in a)chooseRole();
     else if(a.role){role=a.role;byId('workspace-dialog').close();refresh();toast('เปลี่ยนบทบาทเป็น'+roles[role][1]);}
     else if('close' in a && b.closest('#workspace-dialog'))byId('workspace-dialog').close();
-    else if('reset' in a)dialog('เริ่มเดโมใหม่หรือไม่','<p>ล้างเฉพาะรายการทดลองในเดโมนี้ แล้วกลับไปยังนัดตัวอย่างวันที่ 29 พฤศจิกายน 2569</p><button class="ghost" data-close>เก็บข้อมูลเดิม</button> <button class="cta" data-confirm-reset>ยืนยันเริ่มใหม่</button>');
-    else if('confirmReset' in a){state=engine.createState();branch='central';day=engine.DEFAULT_DATE;role='admin';period='am';view='schedule';ledgerFilter='all';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนข้อมูลตัวอย่างแล้ว');}
-    else if(a.scenario){if(!engine.canWrite(role)){chooseRole();return;}branch='central';day=engine.DEFAULT_DATE;view='schedule';period='am';refresh();window.SalonForms.create({branchId:branch,date:day,start:a.scenario==='normal'?'09:30':'09:00',customer:'คุณสาธิต',serviceIds:['cut'],stylistId:'s-mina',channel:'หน้าร้าน'});}
+    else if('reset' in a && role==='admin')dialog('คืนค่าตารางบนอุปกรณ์นี้หรือไม่','<p>รายการจองที่เพิ่มหรือแก้ไขในตารางนี้จะถูกแทนที่ด้วยตารางตั้งต้น</p><button class="ghost" data-close>เก็บตารางปัจจุบัน</button> <button class="cta" data-confirm-reset>ยืนยันคืนค่า</button>');
+    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;period='am';view='schedule';ledgerFilter='all';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
+    else if(Object.hasOwn(services,a.bookService) && engine.canWrite(role))window.SalonForms.create({serviceIds:[a.bookService]});
   });
   document.addEventListener('change',e=>{
     const t=e.target;
@@ -1073,32 +1083,21 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     form.querySelector('.sf-service-order').textContent = draft.serviceIds.length > 1 ? 'ลำดับบริการ ' + serviceNames(draft.serviceIds) : '';
   }
 
-  function sample(type) {
-    const input = { ...draft, customer: type === 'free' ? 'ลูกค้าทดลองคิวว่าง' : 'ลูกค้าทดลองคิวชน', serviceIds: ['cut'], stylistId: 'auto', internId: 'auto', channel: 'หน้าร้าน', notes: '' };
-    const check = candidate => engine().preview(ui().state, candidate, originalId);
-    if (type === 'free') {
-      for (let min = 540; min <= 1020; min += 15) {
-        input.start = engine().formatTime(min);
-        const result = check(input);
-        if (result.ok) {
-          draft = { ...input, stylistId: result.stylistId };
-          return renderEditor('เลือกเวลาและช่างที่ว่างให้แล้ว');
-        }
-      }
-      return ui().toast('วันนี้ยังหาช่วงว่างสำหรับตัวอย่างไม่ได้ ลองเปลี่ยนวัน');
-    }
-    const dates = unique([draft.date, engine().DEFAULT_DATE, ...ui().state.bookings.filter(b => b.branchId === draft.branchId).map(b => b.date)]);
-    for (const date of dates) {
-      for (const b of engine().calendar(ui().state, draft.branchId, date)) {
-        if (b.id === originalId) continue;
-        const appointment = { ...input, date, start: b.start, stylistId: b.stylistId, serviceIds: [...b.serviceIds], internId: b.internId || 'auto' };
-        if (check(appointment).canForce) {
-          draft = appointment;
-          return renderEditor('เลือกเวลาที่ชนกับนัด ' + b.id + ' แล้ว');
-        }
+  function findAvailability() {
+    if (!draft.serviceIds.length) return renderEditor('กรุณาเลือกบริการก่อนค้นหาเวลาว่าง');
+    if (!draft.date) return renderEditor('กรุณาเลือกวันที่รับบริการ');
+    const earliest = Math.max(540, engine().parseTime(draft.start) || 540);
+    for (let minute = earliest; minute < 1080; minute += 1) {
+      const start = engine().formatTime(minute);
+      const result = engine().preview(ui().state, { ...draft, customer: draft.customer || 'ลูกค้าหน้าร้าน', start }, originalId);
+      if (result.ok) {
+        draft.start = start;
+        draft.stylistId = result.stylistId;
+        if (result.internId) draft.internId = result.internId;
+        return renderEditor('พบคิวว่างเวลา ' + start + ' น.');
       }
     }
-    ui().toast('ยังไม่มีนัดให้สร้างตัวอย่างคิวชนในสาขานี้');
+    return renderEditor('ไม่มีคิวว่างหลังเวลาที่เลือก กรุณาเปลี่ยนวัน เวลา หรือช่าง');
   }
 
   function renderEditor(message = '') {
@@ -1108,21 +1107,23 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     const services = engine().services.map(s => '<label class="sf-choice"><input name="service" type="checkbox" value="' + esc(s.id) + '"' +
       (chosen.has(s.id) ? ' checked' : '') + '><span>' + esc(s.name) + ' <span class="sf-small">' + esc(s.minutes) + ' นาที</span></span></label>').join('');
     const channels = unique([draft.channel, 'หน้าร้าน', 'โทรศัพท์', 'แชต']).map(x => option(x, x, draft.channel)).join('');
-    const form = '<form id="sf-book-form" class="sf-stack">' + (!originalId ?
-      '<div class="sf-case"><button type="button" data-sf="free">ตัวอย่างคิวว่าง</button><button type="button" data-sf="conflict">ตัวอย่างคิวชน</button></div>' : '') +
+    const existing = engine().calendar(ui().state, draft.branchId, draft.date).filter(booking => booking.id !== originalId);
+    const times = existing.length ? '<label class="sf-field">ใช้เวลาเดียวกับนัดเดิม<select name="referenceBooking"><option value="">เลือกนัดหมาย</option>' +
+      existing.map(b => option(b.id, b.start + ' น. · ' + b.customer + ' · ' + personName(b.stylistId), '')).join('') + '</select></label>' : '';
+    const form = '<form id="sf-book-form" class="sf-stack"><div class="sf-case"><button type="button" data-sf="free">หาเวลาว่างถัดไป</button></div>' +
       (message ? '<p class="sf-small" role="status">' + esc(message) + '</p>' : '') +
-      '<div class="sf-grid"><label class="sf-field">ชื่อเรียกลูกค้า<input type="text" name="customer" value="' + esc(draft.customer) + '" maxlength="100" placeholder="ชื่อลูกค้าทดลอง" required></label>' +
+      '<div class="sf-grid"><label class="sf-field">ชื่อเรียกลูกค้า<input type="text" name="customer" value="' + esc(draft.customer) + '" maxlength="100" placeholder="ชื่อหรือนามเรียก" required></label>' +
       '<label class="sf-field">ช่องทาง<select name="channel">' + channels + '</select></label>' +
       '<label class="sf-field">วันที่รับบริการ<input type="date" name="date" value="' + esc(draft.date) + '" required></label>' +
       '<label class="sf-field">เวลาเริ่ม<input type="time" name="start" step="60" value="' + esc(draft.start) + '" required></label>' +
       '<fieldset class="sf-full"><legend>บริการ <span class="sf-small">เลือกตามลำดับที่รับบริการ</span></legend><div class="sf-choices">' + services + '</div><p class="sf-small sf-service-order"></p></fieldset>' +
       '<label class="sf-field">ช่าง<select name="stylistId">' + people('stylist', draft.stylistId) + '</select></label>' +
       '<label class="sf-field">ผู้ช่วย (Intern)<select name="internId">' + people('intern', draft.internId) + '</select><span class="sf-small sf-intern-hint"></span></label>' +
-      '<label class="sf-field sf-full">หมายเหตุ <textarea rows="2" name="notes" maxlength="500" placeholder="ถ้ามี">' + esc(draft.notes) + '</textarea></label></div>' +
+      times + '<label class="sf-field sf-full">หมายเหตุ <textarea rows="2" name="notes" maxlength="500" placeholder="ถ้ามี">' + esc(draft.notes) + '</textarea></label></div>' +
       '<p id="sf-input-error" class="sf-error" role="alert"></p></form>';
     frame(originalId ? 'แก้ไข / เลื่อนนัด' : 'รับจองคิว', [branchName(draft.branchId), originalId].filter(Boolean).join(' · '), form,
       btn('back', originalId ? 'กลับไปที่นัด' : 'ปิด') + submit('ตรวจสอบคิว', 'sf-book-form'),
-      { back: () => originalId ? detail(originalId) : dialog().close(), free: () => sample('free'), conflict: () => sample('conflict') });
+      { back: () => originalId ? detail(originalId) : dialog().close(), free: findAvailability });
     const el = dialog().querySelector('#sf-book-form');
     setServiceFields(el);
     const sync = () => {
@@ -1137,6 +1138,22 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
         setServiceFields(el);
       }
       el.querySelector('#sf-input-error').textContent = '';
+    };
+    el.onchange = event => {
+      if (event.target.name === 'date') {
+        sync();
+        renderEditor();
+        dialog().querySelector('[name=date]').focus();
+      } else if (event.target.name === 'referenceBooking' && event.target.value) {
+        const appointment = existing.find(b => b.id === event.target.value);
+        if (appointment) {
+          sync();
+          draft.start = appointment.start;
+          draft.stylistId = appointment.stylistId;
+          renderEditor('เลือกเวลานัด ' + appointment.start + ' น. ของช่าง' + personName(appointment.stylistId));
+          dialog().querySelector('[name=start]').focus();
+        }
+      }
     };
     el.onsubmit = event => {
       event.preventDefault();
